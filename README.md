@@ -23,9 +23,8 @@ cd portal && HUB_AUTH_URL=http://localhost:8001 uvicorn app.main:app --port 8000
 ```
 
 ## Triển khai (Render)
-`render.yaml` tạo `hoa-hub-auth` và `hoa-hub-portal`. `DATABASE_URL` của Hub Auth là **database riêng `hub_auth`** trên
-cùng Postgres Render với MovieMatch: chạy `scripts/provision_db.py` một lần (cần External URL, không commit), sau đó dán
-Internal URL (đổi tên database thành `hub_auth`) vào Environment của `hoa-hub-auth`.
+`render.yaml` tạo `hoa-hub-auth` và `hoa-hub-portal`. Hub Auth nhận `SHARED_DATABASE_URL` từ env group `moviematch-db-shared`
+(do Blueprint của MovieMatch tạo) và chỉ dùng **schema riêng `hub_auth`**: bảng của auth tách hoàn toàn bảng của DA4, không cần dán mật khẩu.
 
 ## Bảo mật
 Mật khẩu băm bcrypt (cost 12); khóa riêng RS256 chỉ nằm trong DB của Hub Auth; giới hạn 5 lần đăng nhập sai / 5 phút / (IP, tên);

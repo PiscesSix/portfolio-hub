@@ -3,8 +3,15 @@ from sqlalchemy import (Column, DateTime, Integer, MetaData, String, Table, Text
 
 from . import config
 
-engine = create_engine(config.sqlalchemy_url(), pool_size=2, max_overflow=1, pool_pre_ping=True) \
-    if not config.DATABASE_URL.startswith("sqlite") else create_engine(config.sqlalchemy_url())
+IS_SQLITE = config.sqlalchemy_url().startswith("sqlite")
+if IS_SQLITE:
+    engine = create_engine(config.sqlalchemy_url())
+else:
+    # Mo-dun auth chi thay schema cua minh (search_path), tach biet voi bang cua cac du an khac tren cung Postgres.
+    with create_engine(config.sqlalchemy_url()).begin() as _c:
+        _c.exec_driver_sql(f'CREATE SCHEMA IF NOT EXISTS "{config.DB_SCHEMA}"')
+    engine = create_engine(config.sqlalchemy_url(), pool_size=2, max_overflow=1, pool_pre_ping=True,
+                           connect_args={"options": f"-c search_path={config.DB_SCHEMA}"})
 metadata = MetaData()
 
 users = Table(
