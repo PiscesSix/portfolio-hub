@@ -1,9 +1,9 @@
-# Hub = 2 dich vu doc lap trong cung repo: xac thuc (hoa-hub-auth) va portal (hoa-hub-portal).
+# Hub = 2 dich vu doc lap trong cung repo: xac thuc (psix-hub-auth) va portal (psix-hub-portal).
 # Hub Auth dung SCHEMA rieng `hub_auth` tren Postgres Render cua MovieMatch qua env group `moviematch-db-shared`
 # (khong can dan mat khau). Yeu cau: Blueprint cua MovieMatch da duoc sync truoc.
 services:
   - type: web
-    name: hoa-hub-auth
+    name: psix-hub-auth
     runtime: python
     plan: free
     rootDir: auth
@@ -16,11 +16,11 @@ services:
       # Postgres dung chung (nhom bien moi truong do Blueprint cua MovieMatch tao); Hub Auth chi dung schema hub_auth.
       - fromGroup: moviematch-db-shared
       - key: AUTH_ISSUER
-        value: https://hoa-hub-auth.onrender.com
+        value: https://psix-hub-auth.onrender.com
       - key: CORS_ORIGINS
-        value: https://hoa-hub-portal.onrender.com
+        value: https://psix-hub-portal.onrender.com
   - type: web
-    name: hoa-hub-portal
+    name: psix-hub-portal
     runtime: python
     plan: free
     rootDir: portal
@@ -31,4 +31,4 @@ services:
       - key: PYTHON_VERSION
         value: 3.12.8
       - key: HUB_AUTH_URL
-        value: https://hoa-hub-auth.onrender.com
+        value: https://psix-hub-auth.onrender.com

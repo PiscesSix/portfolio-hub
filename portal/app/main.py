@@ -13,7 +13,7 @@ from fastapi.staticfiles import StaticFiles
 
 BASE = Path(__file__).resolve().parent.parent
 REGISTRY = json.loads((BASE / "projects.json").read_text(encoding="utf-8"))
-AUTH_URL = os.getenv("HUB_AUTH_URL", "https://hoa-hub-auth.onrender.com").rstrip("/")
+AUTH_URL = os.getenv("HUB_AUTH_URL", "https://psix-hub-auth.onrender.com").rstrip("/")
 # URL cac du an co the ghi de bang bien moi truong, vd PROJECT_URL_DA4=https://...
 for p in REGISTRY["projects"]:
     u = os.getenv(f"PROJECT_URL_{p['id'].upper()}")
