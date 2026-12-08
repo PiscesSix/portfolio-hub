@@ -1,0 +1,58 @@
+import importlib
+import os
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "auth"))
+sys.path.insert(0, str(ROOT / "packages" / "hub_auth_client"))
+
+
+@pytest.fixture()
+def client(tmp_path, monkeypatch):
+    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{tmp_path/'a.db'}")
+    monkeypatch.setenv("AUTH_ISSUER", "http://testserver")
+    for m in [m for m in sys.modules if m == "app" or m.startswith("app.")]:
+        del sys.modules[m]
+    main = importlib.import_module("app.main")
+    from fastapi.testclient import TestClient
+    with TestClient(main.app) as c:
+        yield c
+
+
+def test_register_login_me_and_jwks(client):
+    r = client.post("/register", json={"username": "hoa", "password": "matkhau123", "display_name": "Hoa"})
+    assert r.status_code == 201
+    tok = r.json()["access_token"]
+    assert client.post("/register", json={"username": "HOA", "password": "matkhau123"}).status_code == 409
+    me = client.get("/me", headers={"Authorization": f"Bearer {tok}"}).json()
+    assert me["username"] == "hoa" and me["role"] == "user"
+    login = client.post("/login", json={"username": "Hoa", "password": "matkhau123"})
+    assert login.status_code == 200
+    assert client.post("/login", json={"username": "hoa", "password": "sai"}).status_code == 401
+    assert client.get("/me").status_code == 401
+    assert client.get("/me", headers={"Authorization": "Bearer abc"}).status_code == 401
+    keys = client.get("/.well-known/jwks.json").json()["keys"]
+    assert keys and "d" not in keys[0] and keys[0]["alg"] == "RS256"
+
+
+def test_third_party_verifies_with_public_jwks_only(client, monkeypatch):
+    import hub_auth_client as hc
+    tok = client.post("/register", json={"username": "ann", "password": "matkhau123"}).json()["access_token"]
+    jwks = client.get("/.well-known/jwks.json").json()
+    v = hc.HubVerifier("http://x/jwks", "http://testserver")
+    monkeypatch.setattr(v, "_refresh", lambda: v._keys.update(
+        {k["kid"]: hc.jwt.algorithms.RSAAlgorithm.from_jwk(k) for k in jwks["keys"]}) or setattr(v, "_fetched", __import__("time").time()))
+    assert v.verify(tok)["username"] == "ann"
+    with pytest.raises(hc.HubAuthError):
+        v.verify(tok[:-3] + "abc")
+    with pytest.raises(hc.HubAuthError):
+        hc.HubVerifier("http://x/jwks", "http://other").verify(tok)
+
+
+def test_rate_limit(client):
+    client.post("/register", json={"username": "bob", "password": "matkhau123"})
+    codes = [client.post("/login", json={"username": "bob", "password": "x"}).status_code for _ in range(7)]
+    assert codes[:5] == [401] * 5 and codes[5] == 429

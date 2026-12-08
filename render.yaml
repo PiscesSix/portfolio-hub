@@ -1,0 +1,34 @@
+# Hub = 2 dich vu doc lap trong cung repo: xac thuc (hoa-hub-auth) va portal (hoa-hub-portal).
+# DATABASE_URL cua hoa-hub-auth la mot DATABASE RIENG (hub_auth) tren cung Postgres Render cua MovieMatch
+# (xem scripts/provision_db.py); dan Internal URL (doi ten database thanh hub_auth) vao Environment cua dich vu.
+services:
+  - type: web
+    name: hoa-hub-auth
+    runtime: python
+    plan: free
+    rootDir: auth
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DATABASE_URL
+        sync: false
+      - key: AUTH_ISSUER
+        value: https://hoa-hub-auth.onrender.com
+      - key: CORS_ORIGINS
+        value: https://hoa-hub-portal.onrender.com
+  - type: web
+    name: hoa-hub-portal
+    runtime: python
+    plan: free
+    rootDir: portal
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: HUB_AUTH_URL
+        value: https://hoa-hub-auth.onrender.com
