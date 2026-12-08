@@ -55,9 +55,9 @@
       "title": "Dự báo chất lượng không khí realtime",
       "kind": "Chuỗi thời gian · realtime",
       "summary": "Dự báo PM2.5 các trạm đo ở Bắc Kinh theo thời gian thực từ luồng quan trắc mô phỏng; dashboard nhiều trang, lịch sử và phân tích SQL.",
-      "app_url": "https://air-quality-forecast-platform.onrender.com",
-      "api_docs": "https://air-quality-forecast-platform.onrender.com/docs",
-      "health_url": "https://air-quality-forecast-platform.onrender.com/health",
+      "app_url": "https://air-quality-forecast-platform-uus0.onrender.com",
+      "api_docs": "https://air-quality-forecast-platform-uus0.onrender.com/docs",
+      "health_url": "https://air-quality-forecast-platform-uus0.onrender.com/health",
       "extra": [
         {
           "label": "Bộ mô phỏng quan trắc",
