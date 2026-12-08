@@ -13,7 +13,7 @@ PORTAL = "https://psix-hub-portal.onrender.com"
 APPS = {
     "da1": ("https://iris-svm-fastapi-uvo0.onrender.com", "/db/auth/me"),
     "da2": ("https://breast-cancer-svm-api-f2qq.onrender.com", "/db/auth/me"),
-    "da3": ("https://air-quality-forecast-platform.onrender.com", "/api/v1/auth/me"),
+    "da3": ("https://air-quality-forecast-platform-uus0.onrender.com", "/api/v1/auth/me"),
     "da4": ("https://moviematch-api-fqmq.onrender.com", "/api/me"),
 }
 fails = []
