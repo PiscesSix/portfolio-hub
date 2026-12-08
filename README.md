@@ -23,7 +23,7 @@ cd portal && HUB_AUTH_URL=http://localhost:8001 uvicorn app.main:app --port 8000
 ```
 
 ## Triển khai (Render)
-`render.yaml` tạo `hoa-hub-auth` và `hoa-hub-portal`. Hub Auth nhận `SHARED_DATABASE_URL` từ env group `moviematch-db-shared`
+`render.yaml` tạo `psix-hub-auth` và `psix-hub-portal`. Hub Auth nhận `SHARED_DATABASE_URL` từ env group `moviematch-db-shared`
 (do Blueprint của MovieMatch tạo) và chỉ dùng **schema riêng `hub_auth`**: bảng của auth tách hoàn toàn bảng của DA4, không cần dán mật khẩu.
 
 ## Bảo mật
