@@ -1,0 +1,92 @@
+{
+  "profile": {
+    "name": "La Thị Mỹ Hoà",
+    "headline": "Sinh viên Khoa Toán Tin, Trường ĐH Sư phạm – ĐH Đà Nẵng",
+    "class": "24CKDL",
+    "course": "Học máy nâng cao",
+    "advisor": "Ts. Phan Trần Đức Minh",
+    "about": "Bốn bài tập của môn Học máy nâng cao, mỗi bài là một mô hình học máy được huấn luyện và triển khai thành API riêng, có cơ sở dữ liệu riêng, và cùng dùng một hệ thống đăng nhập trung tâm.",
+    "github": "https://github.com/PiscesSix",
+    "email": ""
+  },
+  "projects": [
+    {
+      "id": "da1",
+      "no": 1,
+      "title": "Phân loại hoa Iris (SVM)",
+      "kind": "Phân loại · batch",
+      "summary": "SVM phân loại 3 loài Iris từ 4 số đo; hồi quy tuyến tính so sánh 5 mô hình dự đoán petal_width; có tài khoản, lịch sử dự đoán và xuất Excel.",
+      "app_url": "https://iris-svm-fastapi-uvo0.onrender.com",
+      "api_docs": "https://iris-svm-fastapi-uvo0.onrender.com/docs",
+      "health_url": "https://iris-svm-fastapi-uvo0.onrender.com/health",
+      "extra": [
+        {
+          "label": "API trên VPS",
+          "url": "https://iris.iamaris.vip/docs"
+        }
+      ],
+      "repo": "https://github.com/PiscesSix/iris-svm-fastapi",
+      "host": "Render + VPS Hetzner (Docker, nginx)",
+      "db": "PostgreSQL (Render) / SQLite",
+      "model": "SVC + 5 mô hình tuyến tính",
+      "realtime": false,
+      "sso": false
+    },
+    {
+      "id": "da2",
+      "no": 2,
+      "title": "Chẩn đoán ung thư vú (SVM)",
+      "kind": "Phân loại y sinh · batch",
+      "summary": "SVM RBF phân loại khối u lành/ác tính, ngưỡng quyết định chọn theo sensitivity, so sánh 5 mô hình, hiệu chỉnh xác suất, phân tích ngưỡng.",
+      "app_url": "https://breast-cancer-svm-api-f2qq.onrender.com",
+      "api_docs": "https://breast-cancer-svm-api-f2qq.onrender.com/docs",
+      "health_url": "https://breast-cancer-svm-api-f2qq.onrender.com/health",
+      "extra": [],
+      "repo": "https://github.com/PiscesSix/breast-cancer-svm",
+      "host": "Render",
+      "db": "SQLite (tạo lại mỗi lần khởi động)",
+      "model": "SVC RBF + calibration",
+      "realtime": false,
+      "sso": false
+    },
+    {
+      "id": "da3",
+      "no": 3,
+      "title": "Dự báo chất lượng không khí realtime",
+      "kind": "Chuỗi thời gian · realtime",
+      "summary": "Dự báo PM2.5 các trạm đo ở Bắc Kinh theo thời gian thực từ luồng quan trắc mô phỏng; dashboard nhiều trang, lịch sử và phân tích SQL.",
+      "app_url": "https://air-quality-forecast-platform.onrender.com",
+      "api_docs": "https://air-quality-forecast-platform.onrender.com/docs",
+      "health_url": "https://air-quality-forecast-platform.onrender.com/health",
+      "extra": [
+        {
+          "label": "Bộ mô phỏng quan trắc",
+          "url": "https://beijing-observation-simulator.onrender.com"
+        }
+      ],
+      "repo": "https://github.com/PiscesSix/air-quality-forecast-platform",
+      "host": "Render",
+      "db": "PostgreSQL (Render)",
+      "model": "Mô hình dự báo PM2.5",
+      "realtime": true,
+      "sso": false
+    },
+    {
+      "id": "da4",
+      "no": 4,
+      "title": "MovieMatch – gợi ý phim",
+      "kind": "Gợi ý · offline pipeline (không realtime)",
+      "summary": "Lọc cộng tác item–item (adjusted cosine + significance weighting) trên MovieLens; tính ngoại tuyến, phục vụ bằng truy vấn chỉ đọc; danh sách xem sau cho người dùng đã đăng nhập.",
+      "app_url": "https://moviematch-api-fqmq.onrender.com",
+      "api_docs": "https://moviematch-api-fqmq.onrender.com/docs",
+      "health_url": "https://moviematch-api-fqmq.onrender.com/health",
+      "extra": [],
+      "repo": "https://github.com/PiscesSix/moviematch",
+      "host": "Render",
+      "db": "PostgreSQL (Render, riêng)",
+      "model": "Item-item CF",
+      "realtime": false,
+      "sso": true
+    }
+  ]
+}
