@@ -1,6 +1,6 @@
 # Hub = 2 dich vu doc lap trong cung repo: xac thuc (hoa-hub-auth) va portal (hoa-hub-portal).
-# DATABASE_URL cua hoa-hub-auth la mot DATABASE RIENG (hub_auth) tren cung Postgres Render cua MovieMatch
-# (xem scripts/provision_db.py); dan Internal URL (doi ten database thanh hub_auth) vao Environment cua dich vu.
+# Hub Auth dung SCHEMA rieng `hub_auth` tren Postgres Render cua MovieMatch qua env group `moviematch-db-shared`
+# (khong can dan mat khau). Yeu cau: Blueprint cua MovieMatch da duoc sync truoc.
 services:
   - type: web
     name: hoa-hub-auth
@@ -13,8 +13,8 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.8
-      - key: DATABASE_URL
-        sync: false
+      # Postgres dung chung (nhom bien moi truong do Blueprint cua MovieMatch tao); Hub Auth chi dung schema hub_auth.
+      - fromGroup: moviematch-db-shared
       - key: AUTH_ISSUER
         value: https://hoa-hub-auth.onrender.com
       - key: CORS_ORIGINS
