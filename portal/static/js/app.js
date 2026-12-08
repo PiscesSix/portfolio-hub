@@ -36,7 +36,7 @@ function card(p) {
   return `<article class="card" id="${p.id}">
     <div class="row" style="justify-content:space-between"><span class="no">DA${p.no}</span><span data-st="${p.id}">${stateLabel(p.id)}</span></div>
     <h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>
-    <dl class="meta"><dt>Loại</dt><dd>${esc(p.kind)}</dd><dt>Mô hình</dt><dd>${esc(p.model)}</dd><dt>CSDL</dt><dd>${esc(p.db)}</dd><dt>Triển khai</dt><dd>${esc(p.host)}</dd><dt>Đăng nhập chung</dt><dd>${p.sso ? "đã tích hợp" : "dùng tài khoản riêng (đang tích hợp)"}</dd></dl>
+    <dl class="meta"><dt>Loại</dt><dd>${esc(p.kind)}</dd><dt>Mô hình</dt><dd>${esc(p.model)}</dd><dt>CSDL</dt><dd>${esc(p.db)}</dd><dt>Triển khai</dt><dd>${esc(p.host)}</dd><dt>Đăng nhập chung</dt><dd>${p.sso ? "đã tích hợp (token Hub)" : "tài khoản riêng"}</dd></dl>
     <div class="row">${links.join("")}</div></article>`;
 }
 
