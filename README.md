@@ -29,3 +29,16 @@ cd portal && HUB_AUTH_URL=http://localhost:8001 uvicorn app.main:app --port 8000
 ## Bảo mật
 Mật khẩu băm bcrypt (cost 12); khóa riêng RS256 chỉ nằm trong DB của Hub Auth; giới hạn 5 lần đăng nhập sai / 5 phút / (IP, tên);
 token 12 giờ; CORS chỉ cho origin của portal (đặt `CORS_ORIGINS`).
+
+## Địa chỉ đang chạy
+| Thành phần | URL |
+|---|---|
+| Portal | https://psix-hub-portal.onrender.com |
+| Hub Auth (Swagger) | https://psix-hub-auth.onrender.com/docs |
+| DA1 Iris | https://iris-svm-fastapi-uvo0.onrender.com (API rút gọn trên VPS: https://iris.iamaris.vip/docs) |
+| DA2 Ung thư vú | https://breast-cancer-svm-api-f2qq.onrender.com |
+| DA3 PM2.5 realtime | https://air-quality-forecast-platform-uus0.onrender.com |
+| DA4 MovieMatch (không realtime) | https://moviematch-api-fqmq.onrender.com |
+
+Kiểm tra toàn hệ thống trên production: `python scripts/smoke_prod.py` (21 kiểm tra).
+Hạ tầng Render của Hub Auth/Portal được khai báo trong `render.yaml` của kho `moviematch` (chung PostgreSQL, schema riêng).
