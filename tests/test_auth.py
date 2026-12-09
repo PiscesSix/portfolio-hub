@@ -56,3 +56,13 @@ def test_rate_limit(client):
     client.post("/register", json={"username": "bob", "password": "matkhau123"})
     codes = [client.post("/login", json={"username": "bob", "password": "x"}).status_code for _ in range(7)]
     assert codes[:5] == [401] * 5 and codes[5] == 429
+
+
+def test_ui_doc_lap_va_cau_hinh(client):
+    page = client.get("/dang-nhap")
+    assert page.status_code == 200 and "Tài khoản chung" in page.text
+    assert client.get("/").status_code == 200
+    cfg = client.get("/config.json").json()
+    assert len(cfg["apps"]) == 4
+    assert "https://moviematch-api-fqmq.onrender.com" in cfg["allowed_return_origins"]
+    assert all(o.startswith("http") and "/" not in o[8:] for o in cfg["allowed_return_origins"])

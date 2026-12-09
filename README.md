@@ -42,3 +42,8 @@ token 12 giờ; CORS chỉ cho origin của portal (đặt `CORS_ORIGINS`).
 
 Kiểm tra toàn hệ thống trên production: `python scripts/smoke_prod.py` (21 kiểm tra).
 Hạ tầng Render của Hub Auth/Portal được khai báo trong `render.yaml` của kho `moviematch` (chung PostgreSQL, schema riêng).
+
+## Cấu trúc sau khi tách dịch vụ
+- **portal/** – trang giới thiệu bản thân và 4 dự án; chỉ gồm các đường liên kết, không có đăng nhập hay quản trị.
+- **auth/** – dịch vụ đăng nhập độc lập (có giao diện riêng tại `/dang-nhap`, API `/login` `/register`, JWKS); ứng dụng chuyển người dùng sang đây qua `?return=` rồi nhận token ở `#hub_token=`.
+- Mỗi ứng dụng DA1–DA4 có nút “Trang chủ” trỏ về portal; portal có nút mở từng ứng dụng và dịch vụ đăng nhập.

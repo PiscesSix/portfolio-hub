@@ -8,6 +8,16 @@ ISSUER = os.getenv("AUTH_ISSUER", "https://psix-hub-auth.onrender.com")
 TOKEN_TTL_SECONDS = int(os.getenv("TOKEN_TTL_SECONDS", str(12 * 3600)))
 # Cac origin duoc phep goi API tu trinh duyet (portal + cac ung dung), phan cach bang dau phay
 CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "*").split(",") if o.strip()]
+PORTAL_URL = os.getenv("HUB_PORTAL_URL", "https://psix-hub-portal.onrender.com").rstrip("/")
+# Cac ung dung duoc phep nhan token qua ?return=... (ten, URL); co the ghi de bang bien moi truong APPS_JSON
+import json as _json
+APPS = _json.loads(os.getenv("APPS_JSON", "null") or "null") or [
+    {"id": "da1", "name": "DA1 · Phân loại hoa Iris", "url": "https://iris-svm-fastapi-uvo0.onrender.com"},
+    {"id": "da2", "name": "DA2 · Chẩn đoán ung thư vú", "url": "https://breast-cancer-svm-api-f2qq.onrender.com"},
+    {"id": "da3", "name": "DA3 · Dự báo chất lượng không khí", "url": "https://air-quality-forecast-platform-uus0.onrender.com"},
+    {"id": "da4", "name": "DA4 · MovieMatch gợi ý phim", "url": "https://moviematch-api-fqmq.onrender.com"},
+]
+EXTRA_RETURN_ORIGINS = [o.strip() for o in os.getenv("EXTRA_RETURN_ORIGINS", "").split(",") if o.strip()]
 LOGIN_MAX_FAILURES = int(os.getenv("LOGIN_MAX_FAILURES", "5"))
 LOGIN_WINDOW_SECONDS = int(os.getenv("LOGIN_WINDOW_SECONDS", "300"))
 

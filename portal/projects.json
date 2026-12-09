@@ -5,9 +5,23 @@
     "class": "24CKDL",
     "course": "Học máy nâng cao",
     "advisor": "Ts. Phan Trần Đức Minh",
-    "about": "Bốn bài tập của môn Học máy nâng cao, mỗi bài là một mô hình học máy được huấn luyện và triển khai thành API riêng, có cơ sở dữ liệu riêng, và cùng dùng một hệ thống đăng nhập trung tâm.",
+    "about": "Sinh viên lớp 24CKDL, Khoa Toán Tin, Trường Đại học Sư phạm – Đại học Đà Nẵng. Trang này tổng hợp bốn bài tập lớn môn Học máy nâng cao: mỗi bài là một mô hình học máy được huấn luyện và triển khai thành API riêng, có cơ sở dữ liệu riêng, và dùng chung một dịch vụ đăng nhập tập trung.",
     "github": "https://github.com/PiscesSix",
-    "email": ""
+    "email": "",
+    "skills": [
+      "Python",
+      "scikit-learn",
+      "SVM",
+      "Lọc cộng tác",
+      "Chuỗi thời gian",
+      "FastAPI",
+      "PostgreSQL",
+      "SQLAlchemy",
+      "Docker",
+      "JWT / JWKS",
+      "Render",
+      "Nginx"
+    ]
   },
   "projects": [
     {
@@ -88,5 +102,12 @@
       "realtime": false,
       "sso": true
     }
-  ]
+  ],
+  "auth": {
+    "name": "Hub Auth – dịch vụ đăng nhập tập trung",
+    "summary": "Dịch vụ độc lập cấp token RS256 cho cả bốn dự án. Mỗi dự án chỉ tải khóa công khai (JWKS) để tự xác minh, không giữ mật khẩu hay bí mật dùng chung.",
+    "url": "https://psix-hub-auth.onrender.com",
+    "docs": "https://psix-hub-auth.onrender.com/docs",
+    "repo": "https://github.com/PiscesSix/portfolio-hub"
+  }
 }
