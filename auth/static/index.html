@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tài khoản chung · Hub Auth</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#0f1220;--card:#171b2e;--line:#272d47;--tx:#eef0fa;--mu:#98a0bd;--ac:#7c5cff;--ac2:#ff5e9c;--ok:#34d399;--er:#f87171}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(800px 500px at 80% -10%,rgba(124,92,255,.25),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(255,94,156,.15),transparent 60%),var(--bg);color:var(--tx);font:15px/1.55 "Segoe UI",system-ui,-apple-system,"Noto Sans",sans-serif}
+a{color:inherit}.wrap{width:min(440px,100%)}
+.back{display:inline-flex;gap:6px;color:var(--mu);text-decoration:none;font-size:.9rem;margin-bottom:14px}.back:hover{color:var(--tx)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:6px}.logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--ac),var(--ac2))}
+h1{font-size:1.3rem;margin:0}.sub{color:var(--mu);margin:0 0 20px;font-size:.92rem}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#0f1324;border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:18px}
+.tabs button{border:0;background:none;color:var(--mu);padding:9px;border-radius:9px;font:600 .92rem inherit;cursor:pointer}.tabs button.on{background:var(--ac);color:#fff}
+label{display:block;font-size:.85rem;color:var(--mu);margin-bottom:14px}
+input{display:block;width:100%;margin-top:6px;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:#0f1324;color:var(--tx);font:inherit}input:focus{outline:2px solid var(--ac);border-color:transparent}
+.btn{display:block;width:100%;padding:12px;border-radius:12px;border:0;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font:700 .98rem inherit;cursor:pointer;text-align:center;text-decoration:none}.btn:disabled{opacity:.6}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--tx);margin-top:10px;font-weight:600}
+.msg{margin-top:14px;padding:10px 12px;border-radius:10px;font-size:.9rem;background:rgba(248,113,113,.12);color:var(--er);border:1px solid rgba(248,113,113,.35)}
+.who{display:flex;align-items:center;gap:12px;margin-bottom:16px}.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--ac),var(--ac2))}
+.who b{display:block}.who span{color:var(--mu);font-size:.85rem}
+.apps{display:grid;gap:8px;margin:14px 0}.apps a{display:flex;justify-content:space-between;padding:11px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;background:#12162a}.apps a:hover{border-color:var(--ac)}.apps small{color:var(--mu)}
+.note{margin-top:16px;color:var(--mu);font-size:.8rem;text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" id="home" href="#">← Về trang giới thiệu</a>
+  <div class="card">
+    <div class="brand"><div class="logo">ID</div><div><h1>Tài khoản chung</h1></div></div>
+    <p class="sub" id="sub">Một tài khoản dùng cho cả bốn dự án DA1–DA4.</p>
+
+    <section id="guest">
+      <div class="tabs"><button type="button" class="on" data-m="login">Đăng nhập</button><button type="button" data-m="register">Đăng ký</button></div>
+      <form id="f" data-m="login" novalidate>
+        <label>Tên đăng nhập<input name="username" autocomplete="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_.\-]+"></label>
+        <label id="dn" hidden>Tên hiển thị (tuỳ chọn)<input name="display_name" maxlength="80"></label>
+        <label>Mật khẩu (từ 8 ký tự)<input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="72"></label>
+        <button class="btn" type="submit" id="go">Đăng nhập</button>
+        <div id="err" class="msg" hidden></div>
+      </form>
+    </section>
+
+    <section id="user" hidden>
+      <div class="who"><div class="av" id="av"></div><div><b id="nm"></b><span id="un"></span></div></div>
+      <div id="ret" hidden><a class="btn" id="retgo" href="#">Quay lại ứng dụng</a></div>
+      <p class="sub" style="margin:14px 0 4px">Mở ứng dụng với phiên đăng nhập này:</p>
+      <div class="apps" id="apps"></div>
+      <button class="btn ghost" id="out" type="button">Đăng xuất</button>
+    </section>
+  </div>
+  <p class="note">Dịch vụ xác thực độc lập · token RS256 · <a href="/docs">API</a></p>
+</div>
+<script>
+const $=s=>document.querySelector(s),K="hub_token";let CFG;
+const q=new URLSearchParams(location.search),ret=q.get("return");
+const dec=t=>JSON.parse(atob(t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));
+function sess(){try{const t=localStorage.getItem(K);if(!t)return null;const p=dec(t);return p.exp*1000>Date.now()?{t,p}:null}catch{return null}}
+const okRet=u=>{try{return CFG.allowed_return_origins.includes(new URL(u).origin)}catch{return false}};
+const withTok=(u,t)=>u.split("#")[0]+"#hub_token="+encodeURIComponent(t);
+function show(){
+  const s=sess();
+  if(s&&ret&&okRet(ret)){location.replace(withTok(ret,s.t));return}
+  $("#guest").hidden=!!s;$("#user").hidden=!s;
+  if(!s){$("#sub").textContent=ret?"Đăng nhập để quay lại ứng dụng bạn vừa mở.":"Một tài khoản dùng cho cả bốn dự án DA1–DA4.";return}
+  const name=s.p.name||s.p.username;$("#nm").textContent=name;$("#un").textContent="@"+s.p.username+" · hết hạn "+new Date(s.p.exp*1000).toLocaleString("vi-VN");
+  $("#av").textContent=name.trim().slice(0,1).toUpperCase();$("#sub").textContent="Bạn đang đăng nhập.";
+  $("#apps").innerHTML=CFG.apps.map(a=>`<a href="${withTok(a.url,s.t)}"><span>${a.name}</span><small>Mở →</small></a>`).join("");
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{const r=b.dataset.m==="register";$("#f").dataset.m=b.dataset.m;$("#dn").hidden=!r;
+  document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));$("#go").textContent=r?"Tạo tài khoản":"Đăng nhập";$("#f").password.autocomplete=r?"new-password":"current-password";$("#err").hidden=true});
+$("#f").onsubmit=async e=>{e.preventDefault();const f=e.target,m=f.dataset.m;$("#err").hidden=true;
+  if(!f.checkValidity()){f.reportValidity();return}
+  const body={username:f.username.value.trim(),password:f.password.value};if(m==="register")body.display_name=f.display_name.value;
+  $("#go").disabled=true;
+  try{const r=await fetch("/"+m,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(typeof j.detail==="string"?j.detail:"Thông tin chưa hợp lệ");
+    localStorage.setItem(K,j.access_token);show()}
+  catch(x){$("#err").textContent=x.message;$("#err").hidden=false}finally{$("#go").disabled=false}};
+$("#out").onclick=()=>{localStorage.removeItem(K);show()};
+fetch("/config.json").then(r=>r.json()).then(c=>{CFG=c;$("#home").href=c.portal_url;show()});
+</script>
+</body>
+</html>

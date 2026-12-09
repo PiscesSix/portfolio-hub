@@ -55,9 +55,13 @@ for pid, (base, path) in APPS.items():
     check(f"{pid}: tu choi token bi sua", st == 401)
     st, _, _ = call("GET", base + path)
     check(f"{pid}: khong token -> 401", st == 401)
-st, s, _ = call("GET", f"{PORTAL}/api/status?wake=1")
-check("portal: 4 du an + auth deu 'up'", st == 200 and s["auth"] == "up" and all(v["state"] == "up" for v in s["projects"].values()),
-      json.dumps({k: v["state"] for k, v in s["projects"].items()}))
+st, d, _ = call("GET", f"{PORTAL}/api/projects")
+check("portal: danh muc 4 du an + lien ket dang nhap", st == 200 and len(d["projects"]) == 4 and d["auth"]["url"].startswith("https://"))
+import urllib.request as _u
+html = _u.urlopen(_u.Request(AUTH + "/dang-nhap", headers={"User-Agent": "smoke"}), timeout=30).read().decode()
+check("auth: trang dang nhap doc lap", "Tài khoản chung" in html)
+st, cfg, _ = call("GET", f"{AUTH}/config.json")
+check("auth: config.json cho phep portal + 4 ung dung", st == 200 and len(cfg["allowed_return_origins"]) == 5)
 base = APPS["da4"][0]
 st, _, _ = call("PUT", f"{base}/api/watchlist/1", token=token)
 check("da4: them xem sau", st == 204)

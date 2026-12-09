@@ -1,11 +1,14 @@
 """Dich vu xac thuc trung tam (IdP) cho DA1-DA4: dang ky, dang nhap, JWT RS256, JWKS."""
 import time
+from pathlib import Path
+from urllib.parse import urlparse
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 
 import jwt
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
@@ -118,3 +121,24 @@ def current_user(cred: HTTPAuthorizationCredentials | None = Depends(bearer)) ->
 def me(p: dict = Depends(current_user)):
     return {"id": int(p["sub"]), "username": p["username"], "display_name": p.get("name"), "role": p.get("role"),
             "expires_at": p["exp"]}
+
+
+# ---- Giao dien dang nhap / tai khoan cua chinh dich vu nay (SSO doc lap voi portal) ----
+STATIC = Path(__file__).resolve().parent.parent / "static"
+
+
+def _origin(u: str) -> str:
+    p = urlparse(u)
+    return f"{p.scheme}://{p.netloc}"
+
+
+@app.get("/config.json", include_in_schema=False)
+def ui_config():
+    origins = sorted({_origin(config.PORTAL_URL), *(_origin(a["url"]) for a in config.APPS), *config.EXTRA_RETURN_ORIGINS})
+    return {"portal_url": config.PORTAL_URL, "apps": config.APPS, "allowed_return_origins": origins}
+
+
+@app.get("/", include_in_schema=False)
+@app.get("/dang-nhap", include_in_schema=False)
+def ui():
+    return FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-cache"})
