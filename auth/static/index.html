@@ -24,10 +24,34 @@ input{display:block;width:100%;margin-top:6px;padding:11px 13px;border-radius:10
 .who b{display:block}.who span{color:var(--mu);font-size:.85rem}
 .apps{display:grid;gap:8px;margin:14px 0}.apps a{display:flex;justify-content:space-between;padding:11px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;background:#12162a}.apps a:hover{border-color:var(--ac)}.apps small{color:var(--mu)}
 .note{margin-top:16px;color:var(--mu);font-size:.8rem;text-align:center}
+
+/* ---- Giao dien rieng khi dang nhap tu MovieMatch (?return=...moviematch...) ---- */
+.mm-art{display:none}
+body.mm{--ac:#ff5a6a;--ac2:#ff5a6a;display:grid;grid-template-columns:minmax(0,52%) minmax(0,48%);place-items:stretch;padding:0;background:#0b0b12;font-family:Inter,"Be Vietnam Pro","Segoe UI",system-ui,sans-serif}
+body.mm .mm-art{display:flex;position:relative;min-height:100vh;flex-direction:column;justify-content:space-between;padding:36px 48px;background:#07070c url(/assets/mm-login.jpg) center 40%/cover no-repeat;overflow:hidden}
+body.mm .mm-art::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,7,12,.95) 0%,rgba(7,7,12,.1) 45%,rgba(7,7,12,.35));pointer-events:none}
+body.mm .mm-art>*{position:relative;z-index:1}
+.mm-brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.7rem;letter-spacing:-.03em;color:#fff;text-decoration:none}.mm-brand img{width:52px;height:39px}
+.mm-art h2{margin:0;font-size:clamp(2rem,3.6vw,3.2rem);line-height:1.08;letter-spacing:-.03em;max-width:480px}.mm-art h2::before{content:"";display:block;width:64px;height:3px;background:var(--ac);margin-bottom:22px}
+body.mm .wrap{width:min(580px,100%);align-self:center;justify-self:center;padding:40px 32px}
+body.mm .card{background:none;border:0;box-shadow:none;padding:0}
+body.mm .brand .logo{display:none}body.mm .brand{margin-top:34px}
+body.mm h1{font-size:clamp(2.2rem,3.6vw,3.2rem);letter-spacing:-.03em;line-height:1.1}
+body.mm .sub{font-size:1.1rem;margin:10px 0 28px}
+body.mm .tabs{display:flex;gap:8px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;margin-bottom:26px}
+body.mm .tabs button{background:none!important;color:var(--mu);padding:12px 18px;border-radius:0;border-bottom:3px solid transparent;margin-bottom:-1px;font-size:1rem}
+body.mm .tabs button.on{color:#fff;border-bottom-color:var(--ac)}
+body.mm label{color:#e4e4ef;font-size:.95rem}
+body.mm input{height:54px;border-radius:12px;background:#12121c;border-color:#34344a;padding:0 16px;font-size:1rem}body.mm input:focus{outline:2px solid var(--ac)}
+body.mm .btn{height:56px;border-radius:12px;background:var(--ac);font-size:1.05rem;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px}body.mm .btn:hover{background:#ff7a86}
+body.mm .back{margin:0;font-size:1rem}body.mm .btn::after{content:"\2192";font-size:1.2em}
+body.mm .note{margin-top:26px}
+@media(max-width:860px){body.mm{grid-template-columns:1fr}body.mm .mm-art{min-height:220px;padding:22px}body.mm .mm-art h2{display:none}}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
+<aside class="mm-art"><a class="mm-brand" href="#" id="mmhome"><img src="/assets/mm-logo.svg" alt="">MovieMatch</a><h2>Mỗi bộ phim,<br>một hành trình.</h2></aside>
 <div class="wrap">
   <a class="back" id="home" href="#">← Về trang giới thiệu</a>
   <div class="card">
@@ -53,7 +77,7 @@ input{display:block;width:100%;margin-top:6px;padding:11px 13px;border-radius:10
       <button class="btn ghost" id="out" type="button">Đăng xuất</button>
     </section>
   </div>
-  <p class="note">Dịch vụ xác thực độc lập · token RS256 · <a href="/docs">API</a></p>
+  <p class="note">&#128737; Dịch vụ xác thực độc lập · RS256 · <a href="/docs">API</a></p>
 </div>
 <script>
 const $=s=>document.querySelector(s),K="hub_token";let CFG;
@@ -66,7 +90,7 @@ function show(){
   const s=sess();
   if(s&&ret&&okRet(ret)){location.replace(withTok(ret,s.t));return}
   $("#guest").hidden=!!s;$("#user").hidden=!s;
-  if(!s){$("#sub").textContent=ret?"Đăng nhập để quay lại ứng dụng bạn vừa mở.":"Một tài khoản dùng cho cả bốn dự án DA1–DA4.";return}
+  if(!s){$("#sub").textContent=document.body.classList.contains("mm")?"Đăng nhập để tiếp tục với MovieMatch.":ret?"Đăng nhập để quay lại ứng dụng bạn vừa mở.":"Một tài khoản dùng cho cả bốn dự án DA1–DA4.";return}
   const name=s.p.name||s.p.username;$("#nm").textContent=name;$("#un").textContent="@"+s.p.username+" · hết hạn "+new Date(s.p.exp*1000).toLocaleString("vi-VN");
   $("#av").textContent=name.trim().slice(0,1).toUpperCase();$("#sub").textContent="Bạn đang đăng nhập.";
   $("#apps").innerHTML=CFG.apps.map(a=>`<a href="${withTok(a.url,s.t)}"><span>${a.name}</span><small>Mở →</small></a>`).join("");
@@ -82,7 +106,11 @@ $("#f").onsubmit=async e=>{e.preventDefault();const f=e.target,m=f.dataset.m;$("
     localStorage.setItem(K,j.access_token);show()}
   catch(x){$("#err").textContent=x.message;$("#err").hidden=false}finally{$("#go").disabled=false}};
 $("#out").onclick=()=>{localStorage.removeItem(K);show()};
-fetch("/config.json").then(r=>r.json()).then(c=>{CFG=c;$("#home").href=c.portal_url;show()});
+fetch("/config.json").then(r=>r.json()).then(c=>{CFG=c;$("#home").href=c.portal_url;
+  const mm=c.apps.find(a=>a.id==="da4");let isMM=false;try{isMM=!!(ret&&mm&&new URL(ret).origin===new URL(mm.url).origin)}catch{}
+  if(isMM||q.get("app")==="moviematch"){document.body.classList.add("mm");document.title="Đăng nhập · MovieMatch";$("#mmhome").href=mm?mm.url:"/";
+    document.querySelector("h1").textContent="Tài khoản chung";$("#f").username.placeholder="Nhập tên đăng nhập";$("#f").password.placeholder="Tối thiểu 8 ký tự";$("#sub").dataset.mm="1"}
+  show()});
 </script>
 </body>
 </html>

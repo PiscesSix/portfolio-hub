@@ -9,6 +9,7 @@ import jwt
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
@@ -125,6 +126,7 @@ def me(p: dict = Depends(current_user)):
 
 # ---- Giao dien dang nhap / tai khoan cua chinh dich vu nay (SSO doc lap voi portal) ----
 STATIC = Path(__file__).resolve().parent.parent / "static"
+app.mount("/assets", StaticFiles(directory=STATIC), name="assets")
 
 
 def _origin(u: str) -> str:
