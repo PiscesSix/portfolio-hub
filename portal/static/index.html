@@ -5,24 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Thị Mỹ Hoà · Học máy nâng cao</title>
 <meta name="description" content="Giới thiệu La Thị Mỹ Hoà (24CKDL, ĐH Sư phạm – ĐH Đà Nẵng) và bốn dự án học máy DA1–DA4.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap&subset=vietnamese" rel="stylesheet">
 <link rel="stylesheet" href="/css/app.css">
+<script>try{var t=localStorage.getItem("hub-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
+<a class="skip" href="#top">Bỏ qua điều hướng</a>
 <header class="top">
-  <a class="brand" href="#top"><span class="logo">MH</span><span>Mỹ Hoà</span></a>
-  <nav>
-    <a href="#gioi-thieu">Giới thiệu</a>
-    <a href="#du-an">Dự án</a>
-    <a href="#cong-nghe">Công nghệ</a>
-    <a href="#tai-khoan">Tài khoản chung</a>
-  </nav>
-  <a class="pill" id="authTop" href="#">Đăng nhập chung</a>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Trang đầu"><span class="logo" id="logo">LH</span><span id="brandName">Hub</span></a>
+    <nav id="nav" aria-label="Điều hướng chính">
+      <a href="#gioi-thieu">Giới thiệu</a><a href="#du-an">Dự án</a><a href="#kien-truc">Kiến trúc</a><a href="#cong-nghe">Công nghệ</a><a href="#tai-khoan">Tài khoản chung</a>
+    </nav>
+    <button class="ico" id="theme" type="button" aria-label="Chuyển giao diện sáng/tối"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="btn p sm" id="authTop" href="#">Đăng nhập chung</a>
+    <button class="ico menu" id="menu" type="button" aria-label="Mở menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
 </header>
-<main id="top"></main>
-<footer class="foot">
-  <span>© La Thị Mỹ Hoà · Học máy nâng cao · ĐH Sư phạm – ĐH Đà Nẵng</span>
-  <span><a id="ghLink" href="#">GitHub</a> · <a href="https://github.com/PiscesSix/portfolio-hub">Mã nguồn trang này</a></span>
-</footer>
+<main id="top"><div class="wrap"><p class="sub">Đang tải…</p></div></main>
+<footer class="foot"><div class="wrap">
+  <span id="copy"></span>
+  <span><a id="ghLink" href="#">GitHub</a> · <a id="srcLink" href="#">Mã nguồn trang này</a></span>
+</div></footer>
 <script src="/js/app.js"></script>
 </body>
 </html>
