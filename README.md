@@ -66,4 +66,5 @@ Hạ tầng Render của Hub Auth/Portal được khai báo trong `render.yaml` 
 - **Chuẩn API mô hình:** cả 4 DA có `GET /ready` (200/503) và `GET /model/info` (`service`, `model_version`, `trained_at`, metrics). `/health` vẫn là liveness cho Render.
 - **Auth DB riêng:** chưa chuyển (cần tạo DB tay). Script `scripts/migrate_auth_db.py` giữ nguyên `signing_keys` để token cũ còn hợp lệ; chạy thử không ghi, thêm `--apply` để ghi.
 - **Kiểm tra E2E:** `python scripts/e2e_sso.py` (cần mạng, chạy sau khi các repo đã deploy).
-- **Chưa làm:** logout toàn cục / refresh / access token ngắn, Authorization Code + PKCE (AUDIT.md 3b, 3c).
+- **Logout toàn cục:** token có claim `sid`; `GET /session` (200/401) và `POST /logout` ở Hub Auth. `hub-switcher` hỏi `/session` khi mở trang, khi quay lại tab và mỗi 60 s; phiên bị thu hồi thì xoá token ở DA đó. Giới hạn: backend các DA vẫn nhận JWT tới khi hết hạn (12 h), nên đây là thu hồi phía trình duyệt, chưa phải kiểm tra phía server.
+- **Chưa làm:** refresh token / access token 15 phút (cần sửa front-end cả 4 DA) và Authorization Code + PKCE (AUDIT.md 3b).

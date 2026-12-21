@@ -18,12 +18,14 @@ def verify_password(pw: str, hashed: str) -> bool:
         return False
 
 
-def create_token(user: dict) -> tuple[str, int]:
+def create_token(user: dict, sid: str | None = None) -> tuple[str, int]:
     now = int(time.time())
     k = active_key()
     payload = {"iss": config.ISSUER, "sub": str(user["id"]), "username": user["username"],
                "name": user.get("display_name") or user["username"], "role": user["role"],
                "iat": now, "exp": now + config.TOKEN_TTL_SECONDS}
+    if sid:
+        payload["sid"] = sid  # phien dang nhap: de Hub Auth thu hoi (logout toan cuc)
     return jwt.encode(payload, k["private_pem"], algorithm="RS256", headers={"kid": k["kid"]}), config.TOKEN_TTL_SECONDS
 
 

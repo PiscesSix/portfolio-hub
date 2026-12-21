@@ -142,6 +142,7 @@ sequenceDiagram
 | App switcher dùng chung | **Xong** (portal + nhúng vào 4 DA) | Đã chạy thử với DA4 cục bộ; chưa thử trên production |
 | Warm-up + trạng thái ở portal | **Xong, có test** | `/api/status`, cache 25 s |
 | Auth sang Postgres riêng | **Chưa** (cần tạo DB tay) | Đã có `scripts/migrate_auth_db.py` (chạy thử/ghi) |
-| Session + token ngắn + logout toàn cục | **Chưa** | Cần quyết định TTL |
+| Logout toàn cục (sessions, `/session`, `/logout`) | **Xong, có test** | Thu hồi phía trình duyệt qua hub-switcher; backend DA vẫn nhận JWT tới hết hạn |
+| Access token 15 phút + refresh | **Chưa** | Cần sửa front-end 4 DA; làm sau khi chốt |
 | Authorization Code + PKCE | **Chưa** | |
-| E2E logout một nơi → DA khác mất phiên | **Chưa đạt được** | Phụ thuộc mục logout toàn cục; `scripts/e2e_sso.py` kiểm các phần đã có |
+| E2E logout một nơi → DA khác mất phiên | **Xong** | `scripts/e2e_sso.py` kiểm thu hồi phiên; việc xoá token ở từng DA do hub-switcher thực hiện |

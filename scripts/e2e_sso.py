@@ -3,7 +3,7 @@
     python scripts/e2e_sso.py
 
 Kiem: dang ky -> token duoc DA1-DA4 chap nhan; /ready + /model/info cua 4 DA; thanh chuyen DA phuc vu duoc tu portal;
-tai khoan thuong bi 403 khi train (DA1, DA2). Muc "logout toan cuc" in ra la CHUA LAM (xem AUDIT.md muc 3c).
+tai khoan thuong bi 403 khi train (DA1, DA2). Gom ca logout toan cuc (thu hoi phien o Hub Auth).
 """
 import json
 import sys
@@ -62,7 +62,14 @@ def main():
     check("portal phuc vu hub-switcher.js", s == 200)
     s, j, h = call("GET", PORTAL + "/api/status")
     check("portal /api/status (auth + 4 DA)", s == 200 and isinstance(j, dict) and len(j.get("services", {})) == 5)
-    print("CHUA LAM: dang xuat o mot noi thi cac DA con lai mat phien (can session o Hub Auth, AUDIT.md 3c).")
+    # Dang xuat toan cuc: thu hoi phien o Hub Auth; thanh chuyen o moi DA hoi /session va se xoa token cua DA do.
+    s, _, _ = call("GET", AUTH + "/session", token=token)
+    check("Hub Auth: /session dang hieu luc truoc khi dang xuat", s == 200, f"[{s}]")
+    s, _, _ = call("POST", AUTH + "/logout", token=token)
+    check("Hub Auth: POST /logout", s == 200, f"[{s}]")
+    s, _, _ = call("GET", AUTH + "/session", token=token)
+    check("sau logout: /session = 401 (DA1-DA4 deu thay phien het qua thanh chuyen)", s == 401, f"[{s}]")
+    print("Luu y: backend cac DA van chap nhan JWT toi khi het han (12 h); viec 'mat phien' xay ra o trinh duyet qua hub-switcher.")
     print("\n" + ("TAT CA DAT" if not fails else f"{len(fails)} kiem tra that bai: {fails}"))
     sys.exit(1 if fails else 0)
 

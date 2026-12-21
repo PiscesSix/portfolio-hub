@@ -66,3 +66,28 @@ def test_ui_doc_lap_va_cau_hinh(client):
     assert len(cfg["apps"]) == 4
     assert "https://moviematch-api-fqmq.onrender.com" in cfg["allowed_return_origins"]
     assert all(o.startswith("http") and "/" not in o[8:] for o in cfg["allowed_return_origins"])
+
+
+def test_logout_thu_hoi_phien(client):
+    tok = client.post("/register", json={"username": "lo1", "password": "matkhau123"}).json()["access_token"]
+    h = {"Authorization": f"Bearer {tok}"}
+    assert client.get("/session", headers=h).status_code == 200
+    # dang nhap lai tao phien thu hai, doc lap
+    tok2 = client.post("/login", json={"username": "lo1", "password": "matkhau123"}).json()["access_token"]
+    assert client.post("/logout", headers=h).json() == {"ok": True}
+    assert client.get("/session", headers=h).status_code == 401
+    assert client.get("/session", headers={"Authorization": f"Bearer {tok2}"}).status_code == 200
+    assert client.get("/session").status_code == 401
+
+
+def test_cors_cho_phep_origin_cua_da(client, monkeypatch):
+    import app.main as m
+    assert "https://moviematch-api-fqmq.onrender.com" in [o for mw in m.app.user_middleware for o in mw.kwargs.get("allow_origins", [])] or "*" in config_origins()
+    r = client.options("/session", headers={"Origin": "https://moviematch-api-fqmq.onrender.com",
+                                            "Access-Control-Request-Method": "GET", "Access-Control-Request-Headers": "authorization"})
+    assert r.headers.get("access-control-allow-origin") in ("https://moviematch-api-fqmq.onrender.com", "*")
+
+
+def config_origins():
+    import app.config as c
+    return c.CORS_ORIGINS

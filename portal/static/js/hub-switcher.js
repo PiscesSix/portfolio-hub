@@ -7,6 +7,29 @@
   const PORTAL = (document.currentScript && new URL(document.currentScript.src).origin) || "https://psix-hub-portal.onrender.com";
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+  const AUTH_FALLBACK = "https://psix-hub-auth.onrender.com";
+  function rawToken(key) {
+    try {
+      const raw = key && localStorage.getItem(key); if (!raw) return null;
+      return raw.trim().startsWith("{") ? JSON.parse(raw).token : raw;
+    } catch { return null; }
+  }
+  // Dang xuat toan cuc: thu hoi phien o Hub Auth, xoa token o DA nay; DA khac se thay phien het khi hoi /session.
+  async function logout(key, auth) {
+    const t = rawToken(key);
+    try { if (t) await fetch(auth + "/logout", { method: "POST", headers: { Authorization: "Bearer " + t } }); } catch {}
+    try { localStorage.removeItem(key); } catch {}
+    location.reload();
+  }
+  // Hoi Hub Auth phien con hieu luc khong (khi mo trang, khi quay lai tab, moi 60 s). 401 -> xoa token cua DA nay.
+  async function checkSession(key, auth) {
+    const t = rawToken(key); if (!t) return;
+    try {
+      const r = await fetch(auth + "/session", { headers: { Authorization: "Bearer " + t } });
+      if (r.status === 401) { localStorage.removeItem(key); location.reload(); }
+    } catch { /* mang loi: giu nguyen */ }
+  }
+
   function who(key) {
     try {
       const raw = key && localStorage.getItem(key); if (!raw) return null;
@@ -23,6 +46,10 @@
       this.attachShadow({ mode: "open" });
       this.current = this.getAttribute("current") || "";
       this.draw(null, null);
+      const key = this.getAttribute("token-key"), auth = (this.getAttribute("auth-url") || AUTH_FALLBACK);
+      checkSession(key, auth);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) checkSession(key, auth); });
+      setInterval(() => checkSession(key, auth), 60000);
       Promise.all([fetch(PORTAL + "/api/projects").then(r => r.json()), fetch(PORTAL + "/api/status").then(r => r.json()).catch(() => null)])
         .then(([reg, st]) => this.draw(reg, st)).catch(() => {});
     }
@@ -48,8 +75,10 @@
       <button class="fab" type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Hub · DA1–DA4</button>
       <div class="panel" role="menu">
         <a class="hub" href="${PORTAL}"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Về trang chủ Hub</a>${items || '<div class="foot">Đang tải danh sách…</div>'}
-        <div class="foot">${me ? `<span>Đã đăng nhập: <b>${esc(me.name)}</b></span>` : `<span>Chưa đăng nhập</span><a href="${esc(auth)}/dang-nhap?return=${encodeURIComponent(here)}">Đăng nhập chung</a>`}</div>
+        <div class="foot">${me ? `<span>Đã đăng nhập: <b>${esc(me.name)}</b></span><a href="#" id="lo">Đăng xuất</a>` : `<span>Chưa đăng nhập</span><a href="${esc(auth)}/dang-nhap?return=${encodeURIComponent(here)}">Đăng nhập chung</a>`}</div>
       </div>`;
+      const lo = this.shadowRoot.getElementById("lo");
+      if (lo) lo.onclick = e => { e.preventDefault(); logout(this.getAttribute("token-key"), auth); };
       const fab = this.shadowRoot.querySelector(".fab");
       fab.onclick = e => { e.stopPropagation(); const o = this.toggleAttribute("open"); fab.setAttribute("aria-expanded", o); };
       if (!this._bound) { this._bound = true; document.addEventListener("click", () => this.removeAttribute("open")); document.addEventListener("keydown", e => { if (e.key === "Escape") this.removeAttribute("open"); }); }

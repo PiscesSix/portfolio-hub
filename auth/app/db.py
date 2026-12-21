@@ -40,6 +40,15 @@ login_events = Table(
 )
 
 
+sessions = Table(
+    "sessions", metadata,
+    Column("sid", String(32), primary_key=True),
+    Column("user_id", Integer, nullable=False),
+    Column("created_at", DateTime(timezone=True), server_default=func.now(), nullable=False),
+    Column("revoked_at", DateTime(timezone=True), nullable=True),
+)
+
+
 def init_db() -> None:
     metadata.create_all(engine)
     with engine.begin() as c:  # chi muc khong phan biet hoa thuong, tao 1 lan
