@@ -12,7 +12,7 @@ fetch("/api/projects").then(r => r.json()).then(d => {
   $("#authTop").href = a.url; $("#ghLink").href = p.github;
   const card = x => `<article class="card"><div class="no">DA${x.no}</div>
     <div class="tags"><span class="tag${x.realtime ? " rt" : ""}">${esc(x.kind)}</span></div>
-    <h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p>
+    <h3>${esc(x.title)} <i class="st" data-st="${esc(x.id)}" title="Đang kiểm tra"></i></h3><p>${esc(x.summary)}</p>
     <dl class="meta"><dt>Mô hình</dt><dd>${esc(x.model)}</dd><dt>Cơ sở dữ liệu</dt><dd>${esc(x.db)}</dd><dt>Triển khai</dt><dd>${esc(x.host)}</dd></dl>
     <div class="links"><a class="btn p" href="${esc(x.app_url)}">Mở ứng dụng →</a><a class="btn" href="${esc(x.api_docs)}">API docs</a>
     ${(x.extra || []).map(e => `<a class="btn" href="${esc(e.url)}">${esc(e.label)}</a>`).join("")}<a class="btn" href="${esc(x.repo)}">GitHub</a></div></article>`;
@@ -35,4 +35,12 @@ fetch("/api/projects").then(r => r.json()).then(d => {
   <section class="sec" id="tai-khoan"><div class="sso"><div><div class="eyebrow" style="color:#d9ccff">Đăng nhập tập trung</div><h2>${esc(a.name)}</h2><p>${esc(a.summary)}</p>
     <div class="cta"><a class="btn w" href="${esc(a.url)}">Mở trang tài khoản →</a><a class="btn" href="${esc(a.docs)}">API docs</a><a class="btn" href="${esc(a.repo)}">GitHub</a></div></div>
     <ol class="steps"><li>Bấm “Đăng nhập” trong một ứng dụng; ứng dụng chuyển sang dịch vụ đăng nhập.</li><li>Dịch vụ cấp token ký bằng khóa riêng và quay về ứng dụng.</li><li>Ứng dụng tự xác minh token bằng khóa công khai (JWKS).</li></ol></div></section>`;
+  // Mo trang = danh thuc song song auth + 4 DA (server kiem tra /health, cache 25 s) va hien cham trang thai.
+  fetch("/api/status").then(r => r.json()).then(st => {
+    document.querySelectorAll("i.st").forEach(el => {
+      const x = st.services[el.dataset.st];
+      el.className = "st " + (x && x.ok ? "ok" : "off");
+      el.title = x && x.ok ? "Đang chạy (" + x.ms + " ms)" : "Đang khởi động, thử lại sau ít giây";
+    });
+  }).catch(() => {});
 });
