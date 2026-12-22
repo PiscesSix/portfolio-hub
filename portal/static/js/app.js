@@ -26,16 +26,16 @@ const bearHead = (x = 0, y = 0, s = 1, wink = false, flower = true) => `<g trans
 <ellipse cx="-30" cy="8" rx="8" ry="6" fill="#f7a1b5" opacity=".85"/><ellipse cx="30" cy="8" rx="8" ry="6" fill="#f7a1b5" opacity=".85"/>
 <ellipse cy="4" rx="6" ry="4.5" fill="#5a2f22"/><path d="M0 8v5M-8 14q8 8 16 0" stroke="#5a2f22" stroke-width="3" fill="none" stroke-linecap="round"/>
 ${flower ? FLOWER(20, -42, 9, "#fff") : ""}</g>`;
-const LOGO = `<svg viewBox="-52 -52 104 100" aria-hidden="true">${bearHead(0, 4, .95, false, false)}${FLOWER(-26, -42, 8, "#fff")}</svg>`;
-const HERO_ART = `<svg class="scene" viewBox="0 0 470 320" role="img" aria-label="Minh họa chú gấu bông bên máy tính xách tay và chậu hoa">
-<ellipse cx="240" cy="290" rx="220" ry="26" fill="#f9cdd6"/><ellipse cx="90" cy="268" rx="70" ry="26" fill="#fbd9e0"/>
-${FLOWER(40, 70, 16)}${FLOWER(420, 40, 10, "#f48fb1")}${SPARK(120, 60, 11)}${SPARK(440, 130, 9)}${PETAL(360, 30, 30)}${PETAL(60, 150, -20)}${PETAL(430, 100, 60)}
-<g transform="translate(60 205)"><rect width="120" height="22" rx="4" fill="#8fbf7a"/><rect y="22" width="120" height="22" rx="4" fill="#f3d36b"/><rect y="44" width="120" height="22" rx="4" fill="#f4a3b8"/><rect x="100" y="0" width="8" height="30" fill="#e8567a"/></g>
-<g transform="translate(250 130)"><ellipse cx="20" cy="120" rx="95" ry="70" fill="#e8aa62"/><ellipse cx="20" cy="128" rx="60" ry="50" fill="#f8dcba"/>
-<path d="M95 80q40 -10 48 -62" stroke="#e8aa62" stroke-width="30" stroke-linecap="round" fill="none"/><circle cx="143" cy="16" r="16" fill="#e8aa62"/><circle cx="143" cy="16" r="7" fill="#f4a3b8"/>
-${bearHead(25, 40, 1.15, true)}${BOW(30, 104, .9)}
-<g transform="translate(-85 90)"><path d="M0 0L120 0L135 70L-15 70Z" fill="#f48fb1"/><rect x="-15" y="70" width="150" height="10" rx="4" fill="#f8bbd0"/>${FLOWER(60, 32, 10, "#fff")}</g></g>
-<g transform="translate(390 200)"><path d="M-30 20h60l-8 55h-44z" fill="#fff"/><path d="M-30 20h60" stroke="#f3cfd5" stroke-width="6"/>${BOW(0, 55, .55)}<path d="M0 20V-50M0 -20q-30 -10 -38 -34M0 -6q28 -8 36 -30" stroke="#5a9a52" stroke-width="4" fill="none"/>${FLOWER(-38, -62, 14, "#f06292")}${FLOWER(36, -44, 13, "#ec6f9a")}${FLOWER(0, -66, 12, "#f48fb1")}</g>
+const LOGO = `<svg viewBox="-56 -62 112 114" aria-hidden="true">${bearHead(0, 2, .98, false, false)}${FLOWER(-24, -46, 9, "#fff")}</svg>`;
+const HERO_ART = `<svg class="scene" viewBox="0 0 460 300" role="img" aria-label="Minh họa chú gấu bông bên máy tính xách tay, chồng sách và chậu hoa">
+<ellipse cx="230" cy="268" rx="214" ry="24" fill="#f9cdd6"/>
+${FLOWER(52, 62, 14)}${FLOWER(408, 62, 14)}${SPARK(118, 40, 10)}${SPARK(342, 40, 10)}${PETAL(36, 130, -20)}${PETAL(424, 130, 20)}${PETAL(90, 92, 30)}${PETAL(370, 92, -30)}
+<g transform="translate(40 214)"><rect width="104" height="18" rx="4" fill="#8fbf7a"/><rect y="18" width="104" height="18" rx="4" fill="#f3d36b"/><rect y="36" width="104" height="18" rx="4" fill="#f4a3b8"/><rect x="86" width="7" height="26" fill="#e8567a"/></g>
+<g transform="translate(230 0)"><ellipse cy="214" rx="86" ry="58" fill="#e8aa62"/><ellipse cy="226" rx="50" ry="40" fill="#f8dcba"/>
+<ellipse cx="-70" cy="214" rx="15" ry="26" fill="#d9954f" transform="rotate(25 -70 214)"/><ellipse cx="74" cy="168" rx="14" ry="30" fill="#e8aa62" transform="rotate(-25 74 168)"/><circle cx="86" cy="140" r="12" fill="#e8aa62"/><circle cx="86" cy="140" r="5" fill="#f4a3b8"/>
+${bearHead(0, 100, 1.2, true)}
+<g transform="translate(0 232)"><path d="M-68 0L-52 -42H52L68 0Z" fill="#f48fb1"/><rect x="-80" width="160" height="10" rx="5" fill="#f8bbd0"/>${FLOWER(0, -20, 9, "#fff")}</g>${BOW(0, 168, .9)}</g>
+<g transform="translate(388 266)"><path d="M-24 -50h48l-6 50h-36z" fill="#fff"/><path d="M-24 -50h48" stroke="#f3cfd5" stroke-width="5"/>${BOW(0, -22, .45)}<path d="M0 -50V-122M0 -90q-24 -8 -30 -28M0 -80q22 -6 28 -24" stroke="#5a9a52" stroke-width="4" fill="none"/>${FLOWER(-30, -128, 12, "#f06292")}${FLOWER(28, -110, 11, "#ec6f9a")}${FLOWER(0, -134, 11, "#f48fb1")}</g>
 </svg>`;
 const ICO = {
   folder: '<svg class="i" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
@@ -57,7 +57,7 @@ const CARD_DECO = {
   da4: `<svg class="cd" viewBox="0 0 56 56"><rect x="8" y="20" width="40" height="28" rx="4" fill="#e8567a"/><path d="M8 20l8-10 8 10M24 20l8-10 8 10" fill="#fff" stroke="#e8567a" stroke-width="2"/><path d="M24 29l12 6-12 6z" fill="#fff"/></svg>`,
 };
 const BUSH = `<svg class="bush" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56V30q30-24 70-6 40-26 90-4 30-10 60 10V56zM940 56V34q40-24 80-6 40-22 90-2 50-14 90 10V56z" fill="#cfe5b4" opacity=".85"/><g fill="#fff"><circle cx="60" cy="26" r="6"/><circle cx="1010" cy="30" r="6"/><circle cx="1130" cy="34" r="5"/></g></svg>`;
-const KEY_BEAR = `<svg class="art" viewBox="0 0 240 150" aria-hidden="true"><ellipse cx="120" cy="136" rx="105" ry="14" fill="#cfe5b4"/>${FLOWER(30, 118, 9, "#fff")}${FLOWER(214, 116, 9, "#fff")}${PETAL(208, 30, 30)}${SPARK(40, 30, 9)}<g transform="translate(110 95)"><ellipse cx="0" cy="22" rx="42" ry="34" fill="#e8aa62"/><ellipse cy="26" rx="26" ry="24" fill="#f8dcba"/></g>${bearHead(112, 62, .8, false)}<g transform="translate(160 56) rotate(20)"><circle r="11" fill="none" stroke="#f0b429" stroke-width="5"/><path d="M0 11V50M0 34h12M0 46h9" stroke="#f0b429" stroke-width="5" stroke-linecap="round" fill="none"/></g></svg>`;
+const KEY_BEAR = `<svg class="art" viewBox="0 0 240 150" aria-hidden="true"><ellipse cx="120" cy="136" rx="105" ry="14" fill="#cfe5b4"/>${FLOWER(30, 118, 9, "#fff")}${FLOWER(214, 116, 9, "#fff")}${PETAL(208, 30, 30)}${SPARK(40, 30, 9)}<g transform="translate(112 112)"><ellipse rx="42" ry="30" fill="#e8aa62"/><ellipse cy="4" rx="24" ry="22" fill="#f8dcba"/></g>${bearHead(112, 70, .8, false)}<g transform="translate(168 78) rotate(20)"><circle r="11" fill="none" stroke="#f0b429" stroke-width="5"/><path d="M0 11V50M0 34h12M0 46h9" stroke="#f0b429" stroke-width="5" stroke-linecap="round" fill="none"/></g></svg>`;
 const svgFlower = `<svg viewBox="0 0 60 50" aria-hidden="true">${FLOWER(20, 30, 11)}${FLOWER(44, 18, 7, "#f8bbd0")}</svg>`;
 const HEAD_DECO = `<svg viewBox="0 0 100 60" style="width:70px;height:42px" aria-hidden="true">${FLOWER(20, 36, 10)}${SPARK(70, 18, 9)}${PETAL(50, 44, 40)}</svg>`;
 
@@ -78,7 +78,7 @@ ${projects.map((_, i) => `<path d="M${cx(i) - 5} 244L${cx(i)} 250L${cx(i) - 5} 2
 }
 
 function card(x) {
-  return `<article class="card rv" id="${esc(x.id)}-card">${CARD_DECO[x.id] || ""}<div class="row"><span class="badge">DA${esc(x.no)}</span><span class="kind${x.realtime ? " rt" : ""}">${esc(x.kind)}</span>${x.sso ? `<span class="sso">${ICO.shield}SSO</span>` : ""}</div>
+  return `<article class="card rv" id="${esc(x.id)}-card"><div class="row"><span class="badge">DA${esc(x.no)}</span><span class="kind${x.realtime ? " rt" : ""}">${esc(x.kind)}</span>${CARD_DECO[x.id] || ""}${x.sso ? `<span class="sso">${ICO.shield}SSO</span>` : ""}</div>
 <h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p>
 <dl class="meta"><dt>${ICO.gear}Mô hình</dt><dd>${esc(x.model)}</dd><dt>${ICO.db}CSDL</dt><dd>${esc(x.db)}</dd><dt>${ICO.cloud}Triển khai</dt><dd>${esc(x.host)}</dd></dl>
 <div class="status" data-st="${esc(x.id)}" aria-live="polite"><span class="spin"></span><span>Đang đánh thức…</span></div>
