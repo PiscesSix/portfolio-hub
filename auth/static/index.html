@@ -5,27 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tài khoản chung · Hub Auth</title>
 <meta name="robots" content="noindex">
-<style>
-:root{--bg:#0f1220;--card:#171b2e;--line:#272d47;--tx:#eef0fa;--mu:#98a0bd;--ac:#7c5cff;--ac2:#ff5e9c;--ok:#34d399;--er:#f87171}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(800px 500px at 80% -10%,rgba(124,92,255,.25),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(255,94,156,.15),transparent 60%),var(--bg);color:var(--tx);font:15px/1.55 "Segoe UI",system-ui,-apple-system,"Noto Sans",sans-serif}
-a{color:inherit}.wrap{width:min(440px,100%)}
-.back{display:inline-flex;gap:6px;color:var(--mu);text-decoration:none;font-size:.9rem;margin-bottom:14px}.back:hover{color:var(--tx)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.brand{display:flex;align-items:center;gap:12px;margin-bottom:6px}.logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--ac),var(--ac2))}
-h1{font-size:1.3rem;margin:0}.sub{color:var(--mu);margin:0 0 20px;font-size:.92rem}
-.tabs{display:grid;grid-template-columns:1fr 1fr;background:#0f1324;border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:18px}
-.tabs button{border:0;background:none;color:var(--mu);padding:9px;border-radius:9px;font:600 .92rem inherit;cursor:pointer}.tabs button.on{background:var(--ac);color:#fff}
-label{display:block;font-size:.85rem;color:var(--mu);margin-bottom:14px}
-input{display:block;width:100%;margin-top:6px;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:#0f1324;color:var(--tx);font:inherit}input:focus{outline:2px solid var(--ac);border-color:transparent}
-.btn{display:block;width:100%;padding:12px;border-radius:12px;border:0;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font:700 .98rem inherit;cursor:pointer;text-align:center;text-decoration:none}.btn:disabled{opacity:.6}
-.btn.ghost{background:none;border:1px solid var(--line);color:var(--tx);margin-top:10px;font-weight:600}
-.msg{margin-top:14px;padding:10px 12px;border-radius:10px;font-size:.9rem;background:rgba(248,113,113,.12);color:var(--er);border:1px solid rgba(248,113,113,.35)}
-.who{display:flex;align-items:center;gap:12px;margin-bottom:16px}.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--ac),var(--ac2))}
-.who b{display:block}.who span{color:var(--mu);font-size:.85rem}
-.apps{display:grid;gap:8px;margin:14px 0}.apps a{display:flex;justify-content:space-between;padding:11px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;background:#12162a}.apps a:hover{border-color:var(--ac)}.apps small{color:var(--mu)}
-.note{margin-top:16px;color:var(--mu);font-size:.8rem;text-align:center}
-
+<style>@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap&subset=vietnamese");
+:root{--bg:#fff6f1;--card:#fffdfb;--line:#f1c3cd;--tx:#3b1f1f;--mu:#6e4b4b;--ac:#c9305a;--ac2:#c9305a;--ok:#2f9e44;--er:#b3261e;--soft:#fde4ea}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:150px 20px 190px;position:relative;overflow-x:hidden;background:radial-gradient(900px 500px at 50% 0,#fff 0,transparent 70%),linear-gradient(180deg,#fff3ee,#fdeaee);color:var(--tx);font:500 16px/1.55 "Nunito","Segoe UI",system-ui,sans-serif}
+a{color:inherit}.wrap{position:relative;z-index:2;width:min(540px,100%)}
+.back{position:fixed;left:28px;top:26px;z-index:3;display:inline-flex;gap:8px;color:var(--tx);text-decoration:none;font-weight:800;font-size:1.02rem;padding-bottom:4px;border-bottom:3px solid #f6b9c8;border-radius:2px}.back:hover{color:var(--ac)}
+.card{position:relative;background:var(--card);border:2px solid var(--line);border-radius:36px;padding:36px 36px 30px;box-shadow:0 18px 50px rgba(201,48,90,.14)}
+.peek{position:absolute;left:50%;top:-146px;width:270px;height:150px;transform:translateX(-50%);pointer-events:none;z-index:3}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:4px}.brand .logo{width:54px;height:50px;flex:none}.brand .logo svg{width:100%;height:100%}
+h1{font-size:2.15rem;margin:0;font-weight:900;line-height:1.1;letter-spacing:-.01em}.sub{color:var(--tx);margin:6px 0 22px;font-size:1.08rem}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:18px;padding:5px;margin-bottom:22px}
+.tabs button{border:0;background:none;color:var(--tx);padding:12px;border-radius:14px;font-weight:800;font-size:1.08rem;font-family:inherit;cursor:pointer}.tabs button.on{background:var(--ac);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.1)}
+label{display:block;font-size:1.05rem;font-weight:800;color:var(--tx);margin-bottom:16px}
+.fld{display:flex;align-items:center;gap:12px;margin-top:8px;padding:0 16px;height:56px;border:2px solid var(--line);border-radius:16px;background:#fff}.fld:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px rgba(201,48,90,.15)}
+.fld svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--tx);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.fld i{width:2px;height:26px;background:var(--line);border-radius:2px;flex:none}
+input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--tx);font-weight:500;font-size:1.05rem;font-family:inherit;height:100%}input::placeholder{color:#8a6b6b}
+.eye{border:0;background:none;padding:4px;cursor:pointer;display:grid;place-items:center;color:var(--tx)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:58px;border-radius:16px;border:0;background:var(--ac);color:#fff;font-weight:900;font-size:1.25rem;font-family:inherit;cursor:pointer;text-decoration:none;margin-top:8px;transition:transform .15s,background .15s}.btn:hover{background:#b02550;transform:translateY(-1px)}.btn:disabled{opacity:.6}
+.btn::after{content:"\2192";font-size:1.15em}.btn.ghost{background:none;border:2px solid var(--line);color:var(--tx);margin-top:10px;font-weight:800;font-size:1.05rem;height:50px}.btn.ghost::after,#retgo::after{content:none}.btn.ghost:hover{background:var(--soft)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.msg{margin-top:14px;padding:10px 14px;border-radius:12px;font-weight:700;background:#fde7e4;color:var(--er);border:1.5px solid #f3b4ac}
+.who{display:flex;align-items:center;gap:12px;margin-bottom:16px}.av{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--ac);color:#fff}
+.who b{display:block}.who span{color:var(--mu);font-size:.9rem}
+.apps{display:grid;gap:8px;margin:14px 0}.apps a{display:flex;justify-content:space-between;padding:12px 16px;border:2px solid var(--line);border-radius:14px;text-decoration:none;background:#fff;font-weight:800}.apps a:hover{border-color:var(--ac)}.apps small{color:var(--mu)}
+.note{margin-top:22px;color:var(--tx);font-size:1rem;text-align:center;display:flex;gap:8px;align-items:center;justify-content:center}.note svg{width:22px;height:22px;fill:#7a2336}.note a{font-weight:700}
+.scene{position:fixed;inset:0;z-index:0;pointer-events:none}.scene svg{position:absolute}.scene .bush{left:0;right:0;bottom:0;width:100%;height:210px}
+@media(max-width:600px){body{padding:130px 14px 170px}.card{padding:28px 20px 24px;border-radius:28px}h1{font-size:1.75rem}.peek{width:220px;top:-122px}.back{left:16px}}
 /* ---- Giao dien rieng khi dang nhap tu MovieMatch (?return=...moviematch...) ---- */
+body.mm{--card:#171b2e;--line:#272d47;--tx:#eef0fa;--mu:#98a0bd;--soft:#0f1324;background:#0b0b12;color:var(--tx)}
+body.mm .scene,body.mm .peek,body.mm .brand .logo{display:none}
+body.mm .fld{margin:0;height:54px;border-radius:12px;background:#12121c;border-color:#34344a;margin-top:6px}body.mm .fld svg,body.mm .fld i,body.mm .eye{display:none}
+body.mm input{padding:0 4px;font-size:1rem}body.mm .back{position:static;border:0;color:var(--mu)}body.mm .msg{background:rgba(248,113,113,.12);color:#f87171;border-color:rgba(248,113,113,.35)}body.mm .apps a{background:#12162a}body.mm .btn.ghost{color:var(--tx)}body.mm .note{color:var(--mu)}body.mm .note svg{fill:var(--mu)}body.mm .sub,body.mm label{color:#e4e4ef}
+
 .mm-art{display:none}
 body.mm{--ac:#ff5a6a;--ac2:#ff5a6a;display:grid;grid-template-columns:minmax(0,52%) minmax(0,48%);place-items:stretch;padding:0;background:#0b0b12;font-family:Inter,"Be Vietnam Pro","Segoe UI",system-ui,sans-serif}
 body.mm .mm-art{display:flex;position:relative;min-height:100vh;flex-direction:column;justify-content:space-between;padding:36px 48px;background:#07070c url(/assets/mm-login.jpg) center 40%/cover no-repeat;overflow:hidden}
@@ -42,7 +54,7 @@ body.mm .tabs{display:flex;gap:8px;background:none;border:0;border-bottom:1px so
 body.mm .tabs button{background:none!important;color:var(--mu);padding:12px 18px;border-radius:0;border-bottom:3px solid transparent;margin-bottom:-1px;font-size:1rem}
 body.mm .tabs button.on{color:#fff;border-bottom-color:var(--ac)}
 body.mm label{color:#e4e4ef;font-size:.95rem}
-body.mm input{height:54px;border-radius:12px;background:#12121c;border-color:#34344a;padding:0 16px;font-size:1rem}body.mm input:focus{outline:2px solid var(--ac)}
+
 body.mm .btn{height:56px;border-radius:12px;background:var(--ac);font-size:1.05rem;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px}body.mm .btn:hover{background:#ff7a86}
 body.mm .back{margin:0;font-size:1rem}body.mm .btn::after{content:"\2192";font-size:1.2em}
 body.mm .note{margin-top:26px}
@@ -51,19 +63,21 @@ body.mm .note{margin-top:26px}
 </style>
 </head>
 <body>
+<div class="scene" id="scene" aria-hidden="true"></div>
 <aside class="mm-art"><a class="mm-brand" href="#" id="mmhome"><img src="/assets/mm-logo.svg" alt="">MovieMatch</a><h2>Mỗi bộ phim,<br>một hành trình.</h2></aside>
 <div class="wrap">
   <a class="back" id="home" href="#">← Về trang giới thiệu</a>
   <div class="card">
-    <div class="brand"><div class="logo">ID</div><div><h1>Tài khoản chung</h1></div></div>
+    <div class="peek" id="peek" aria-hidden="true"></div>
+    <div class="brand"><div class="logo" id="logo" aria-hidden="true"></div><div><h1>Tài khoản chung</h1></div></div>
     <p class="sub" id="sub">Một tài khoản dùng cho cả bốn dự án DA1–DA4.</p>
 
     <section id="guest">
       <div class="tabs"><button type="button" class="on" data-m="login">Đăng nhập</button><button type="button" data-m="register">Đăng ký</button></div>
       <form id="f" data-m="login" novalidate>
-        <label>Tên đăng nhập<input name="username" autocomplete="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_.\-]+"></label>
-        <label id="dn" hidden>Tên hiển thị (tuỳ chọn)<input name="display_name" maxlength="80"></label>
-        <label>Mật khẩu (từ 8 ký tự)<input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="72"></label>
+        <label>Tên đăng nhập<div class="fld"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/></svg><i></i><input name="username" placeholder="Nhập tên đăng nhập" autocomplete="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_.\-]+"></div></label>
+        <label id="dn" hidden>Tên hiển thị (tuỳ chọn)<div class="fld"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/></svg><i></i><input name="display_name" placeholder="Tên bạn muốn hiển thị" maxlength="80"></div></label>
+        <label>Mật khẩu (từ 8 ký tự)<div class="fld"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><i></i><input name="password" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password" required minlength="8" maxlength="72"><button class="eye" id="eye" type="button" aria-label="Hiện/ẩn mật khẩu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></label>
         <button class="btn" type="submit" id="go">Đăng nhập</button>
         <div id="err" class="msg" hidden></div>
       </form>
@@ -77,10 +91,26 @@ body.mm .note{margin-top:26px}
       <button class="btn ghost" id="out" type="button">Đăng xuất</button>
     </section>
   </div>
-  <p class="note">&#128737; Dịch vụ xác thực độc lập · RS256 · <a href="/docs">API</a></p>
+  <p class="note"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.500 9-8 11-4.500-2-8-6-8-11V5z"/></svg><span>Dịch vụ xác thực độc lập · RS256 · <a href="/docs">API</a></span></p>
 </div>
 <script>
 const $=s=>document.querySelector(s),K="hub_token";let CFG;
+const FL=(x,y,r=14,c="#fff")=>`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a=>`<ellipse cy="${-r*.8}" rx="${r*.55}" ry="${r*.8}" fill="${c}" stroke="#e9d8a6" stroke-width=".8" transform="rotate(${a})"/>`).join("")}<circle r="${r*.38}" fill="#ffd54f"/></g>`;
+const SP=(x,y,r=10)=>`<path d="M${x} ${y-r}L${x+r*.28} ${y-r*.28}L${x+r} ${y}L${x+r*.28} ${y+r*.28}L${x} ${y+r}L${x-r*.28} ${y+r*.28}L${x-r} ${y}L${x-r*.28} ${y-r*.28}Z" fill="none" stroke="#f0c63c" stroke-width="2"/>`;
+const PT=(x,y,a)=>`<path d="M0 0q10-18 28-14q-4 18-28 14z" fill="#f7b6c7" transform="translate(${x} ${y}) rotate(${a})"/>`;
+const bear=(x,y,s,wink)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="-34" cy="-34" r="16" fill="#d9954f"/><circle cx="34" cy="-34" r="16" fill="#d9954f"/><circle cx="-34" cy="-34" r="8" fill="#f3c18f"/><circle cx="34" cy="-34" r="8" fill="#f3c18f"/><circle r="44" fill="#eeb06c"/><ellipse cy="12" rx="20" ry="15" fill="#f8dcba"/><circle cx="-17" cy="-6" r="4.5" fill="#5a2f22"/>${wink?'<path d="M10-6q7-7 14 0" stroke="#5a2f22" stroke-width="3.5" fill="none" stroke-linecap="round"/>':'<circle cx="17" cy="-6" r="4.5" fill="#5a2f22"/>'}<ellipse cx="-30" cy="8" rx="8" ry="6" fill="#f7a1b5" opacity=".9"/><ellipse cx="30" cy="8" rx="8" ry="6" fill="#f7a1b5" opacity=".9"/><ellipse cy="4" rx="6" ry="4.5" fill="#5a2f22"/><path d="M-8 14q8 9 16 0" stroke="#5a2f22" stroke-width="3" fill="none" stroke-linecap="round"/>${wink?'<path d="M-6 14q6 12 12 0z" fill="#e8567a"/>':''}</g>`;
+$("#logo").innerHTML=`<svg viewBox="-56 -62 112 114">${bear(0,4,.98,false)}${FL(26,-44,9)}</svg>`;
+$("#peek").innerHTML=`<svg viewBox="0 0 270 150" width="100%" height="100%"><g stroke="#f0c63c" stroke-width="3.5" stroke-linecap="round"><path d="M60 18l6 14M80 10l-2 14M226 40l-10 12M232 62l-12 4"/></g>
+${bear(135,64,1.15,true)}${FL(164,20,11)}
+<g transform="translate(150 118)"><path d="M-22 0L0-14 22 0 0 14z" fill="#f06a93"/><path d="M-20 0L-44-14v28z M20 0l24-14v28z" fill="#ee5c86"/><circle r="6" fill="#d93f6b"/></g>
+<ellipse cx="195" cy="134" rx="30" ry="19" fill="#eeb06c"/><ellipse cx="82" cy="132" rx="26" ry="19" fill="#eeb06c"/>
+<g transform="translate(72 76) rotate(-20)"><path d="M0 0c-18-14-18-34 0-34s18 20 0 34z" transform="translate(0 -4)" fill="none"/><circle r="17" cy="-12" fill="none" stroke="#f0b429" stroke-width="7"/><path d="M0 4V54M0 36h13M0 48h10" stroke="#f0b429" stroke-width="7" stroke-linecap="round"/><path d="M0-22c-9-8-17-1-9 7l9 7 9-7c8-8 0-15-9-7z" fill="#f0b429" transform="scale(.7) translate(0 -2)"/></g></svg>`;
+const bush=`<svg class="bush" viewBox="0 0 1440 210" preserveAspectRatio="none"><path d="M0 210V90q60-70 160-40 70-50 170 0 60 20 90 70v90zM1020 210v-90q50-60 130-30 60-60 160-10 70-10 130 50v80z" fill="#d6e8b5"/><path d="M0 210v-50q70-40 170-10 90 20 170 70zM1110 210v-40q80-50 170-10 80-30 160 20v30z" fill="#c4de9b"/></svg>`;
+const daisy=[[150,120,17],[70,170,12],[250,160,11],[1230,115,17],[1330,165,13],[1150,165,11]].map(a=>FL(a[0],a[1]*0+a[1],a[2])).join("");
+$("#scene").innerHTML=bush+`<svg style="left:0;right:0;bottom:0;width:100%;height:210px" viewBox="0 0 1440 210" preserveAspectRatio="xMidYMax slice">${daisy}</svg>`
+ +`<svg style="left:0;top:0;width:100%;height:100%" viewBox="0 0 1440 900" preserveAspectRatio="none"><g>${PT(380,110,-20)}${PT(1080,100,25)}${PT(130,420,-30)}${PT(1290,310,-10)}${SP(250,220,12)}${SP(1190,160,11)}${SP(200,520,12)}${SP(1250,390,11)}</g></svg>`;
+$("#eye").onclick=()=>{const p=$("#f").password;p.type=p.type==="password"?"text":"password"};
+
 const q=new URLSearchParams(location.search),ret=q.get("return");
 const dec=t=>JSON.parse(atob(t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));
 function sess(){try{const t=localStorage.getItem(K);if(!t)return null;const p=dec(t);return p.exp*1000>Date.now()?{t,p}:null}catch{return null}}
