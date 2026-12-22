@@ -43,3 +43,8 @@ def test_cors_cho_thanh_chuyen_da():
     r = c.get("/api/projects", headers={"Origin": "https://moviematch-api-fqmq.onrender.com"})
     assert r.headers["access-control-allow-origin"] == "*"
     assert c.get("/js/hub-switcher.js").status_code == 200
+
+
+def test_portal_favicon():
+    c = TestClient(_portal().app)
+    assert c.get("/favicon.ico").status_code == 200 and c.get("/favicon.svg").status_code == 200

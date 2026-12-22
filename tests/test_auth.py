@@ -91,3 +91,9 @@ def test_cors_cho_phep_origin_cua_da(client, monkeypatch):
 def config_origins():
     import app.config as c
     return c.CORS_ORIGINS
+
+
+def test_favicon(client):
+    r = client.get("/favicon.ico")
+    assert r.status_code == 200 and r.headers["content-type"].startswith("image/")
+    assert client.get("/assets/favicon.svg").status_code == 200

@@ -165,6 +165,11 @@ STATIC = Path(__file__).resolve().parent.parent / "static"
 app.mount("/assets", StaticFiles(directory=STATIC), name="assets")
 
 
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    return FileResponse(STATIC / "favicon.ico", media_type="image/x-icon")
+
+
 @app.get("/config.json", include_in_schema=False)
 def ui_config():
     origins = sorted({_origin(config.PORTAL_URL), *(_origin(a["url"]) for a in config.APPS), *config.EXTRA_RETURN_ORIGINS})
