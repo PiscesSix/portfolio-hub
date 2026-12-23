@@ -125,9 +125,12 @@ const dec=t=>JSON.parse(atob(t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")
 function sess(){try{const t=localStorage.getItem(K);if(!t)return null;const p=dec(t);return p.exp*1000>Date.now()?{t,p}:null}catch{return null}}
 const okRet=u=>{try{return CFG.allowed_return_origins.includes(new URL(u).origin)}catch{return false}};
 const withTok=(u,t)=>u.split("#")[0]+"#hub_token="+encodeURIComponent(t);
-function show(){
-  const s=sess();
+async function alive(s){try{const r=await fetch("/session",{headers:{Authorization:"Bearer "+s.t}});return r.status!==401}catch{return true}}
+async function show(){
+  let s=sess();
+  if(s&&!(await alive(s))){localStorage.removeItem(K);s=null}
   if(s&&ret&&okRet(ret)){location.replace(withTok(ret,s.t));return}
+  if(!s&&ret&&okRet(ret)&&q.get("silent")==="1"){location.replace(ret.split("#")[0]);return}
   $("#guest").hidden=!!s;$("#user").hidden=!s;
   if(!s){$("#sub").textContent=document.body.classList.contains("mm")?"Đăng nhập để tiếp tục với MovieMatch.":ret?"Đăng nhập để quay lại ứng dụng bạn vừa mở.":"Một tài khoản dùng cho cả bốn dự án DA1–DA4.";return}
   const name=s.p.name||s.p.username;$("#nm").textContent="Xin chào, "+name+"!";$("#un").textContent="@"+s.p.username;

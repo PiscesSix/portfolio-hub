@@ -41,6 +41,21 @@
     } catch { return null; }
   }
 
+  // Dang nhap ngam (SSO): vua chuyen tu Hub/DA khac sang, chua co token -> hoi Hub Auth mot lan.
+  // Hub Auth con phien thi tra token ve ngay; khong thi quay lai nguyen trang (khong hien form). Moi tab thu toi da 1 lan / 30 s.
+  function silentSso(key, reg) {
+    try {
+      if (!reg || !reg.auth || !key || rawToken(key) || /hub_token=/.test(location.hash)) return;
+      const k = "hub_sso_try", last = Number(sessionStorage.getItem(k) || 0);
+      if (Date.now() - last < 30000) return;
+      const origins = new Set([PORTAL, new URL(reg.auth.url).origin, ...(reg.projects || []).map(p => { try { return new URL(p.app_url).origin; } catch { return ""; } })]);
+      let from = ""; try { from = new URL(document.referrer).origin; } catch {}
+      if (!from || from === location.origin || !origins.has(from)) return;
+      sessionStorage.setItem(k, String(Date.now()));
+      location.replace(reg.auth.url + "/dang-nhap?silent=1&return=" + encodeURIComponent(location.origin + location.pathname + location.search));
+    } catch { /* bo qua */ }
+  }
+
   class HubSwitcher extends HTMLElement {
     connectedCallback() {
       this.attachShadow({ mode: "open" });
@@ -51,7 +66,7 @@
       document.addEventListener("visibilitychange", () => { if (!document.hidden) checkSession(key, auth); });
       setInterval(() => checkSession(key, auth), 60000);
       Promise.all([fetch(PORTAL + "/api/projects").then(r => r.json()), fetch(PORTAL + "/api/status").then(r => r.json()).catch(() => null)])
-        .then(([reg, st]) => this.draw(reg, st)).catch(() => {});
+        .then(([reg, st]) => { this.draw(reg, st); silentSso(key, reg); }).catch(() => {});
     }
     draw(reg, st) {
       const me = who(this.getAttribute("token-key"));
